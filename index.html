@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" type="text/css" href="{{ url_for('static', filename='css/styles.css') }}">
+    <title>Restaurant Review Analysis</title>
+</head>
+<body>
+    <div class="background">
+        <h1>
+            Your feedback and review <br />
+            <span style="color: rgb(185, 7, 185)">Important to us!</span>
+        </h1>
+        <form method="POST" action="/predict" enctype="multipart/form-data">
+            <textarea
+                placeholder="Write reviews here...."
+                id="review"
+                name="review"
+                rows="10"
+                cols="30"
+                style="width: 500px; height: 200px; font-size: 20px;"
+            >
+            </textarea>
+
+            <br />
+            <h3 style="position: absolute; left: 950px;">OR</h3>
+            <br/><br/><br/>
+            <label style="position: absolute; left: 820px;" for="csv_file">Upload File Here:</label>
+            <input style="position: absolute; left: 950px;" type="file" id="csv_file" name="csv_file" accept=".csv, application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" >
+            
+            <br>
+            <button 
+                style="background-color: rgb(185, 7, 185); padding: 12px 50px;position: absolute; left: 825px;"
+                type="submit"
+            >
+                Predict
+            </button>
+            <button type="button" onclick="startListening()"
+                style="background-color: rgb(185, 7, 185); padding: 1px 20px; position: absolute; left: 1070px; top: 510px;">
+                🎤
+            </button>
+            <!-- Add Metrics button with onclick event -->
+          
+        </form>
+        <button 
+        style="background-color: rgb(185, 7, 185); padding: 12px 30px;position: absolute; left: 1700px; top: -20px;"
+        onclick="navigateToMetricsPage()"
+    >
+        Metrics
+    </button>
+    </div>
+
+    <script>
+        function startListening() {
+            // Initialize the SpeechRecognition object
+            var recognition = new (window.SpeechRecognition || window.webkitSpeechRecognition || window.mozSpeechRecognition || window.msSpeechRecognition)();
+            
+            // Start listening for speech
+            recognition.start();
+
+            // Event handler for when speech is recognized
+            recognition.onresult = function(event) {
+                var transcript = event.results[0][0].transcript;
+                document.getElementById('review').value = transcript;
+            }
+
+            // Event handler for errors
+            recognition.onerror = function(event) {
+                console.error('Speech recognition error:', event.error);
+            }
+        }
+
+        function resetTextarea() {
+            var textarea = document.getElementById('review');
+            textarea.value = ''; // Reset the textarea content
+        }
+
+        // Call resetTextarea function when the page is fully loaded
+        window.onload = resetTextarea;
+
+        function predict() {
+            window.location.href = "positiveresult.html";
+            // window.location.href = "negativeresult.html";
+        }
+
+        function uploadCSV() {
+            // Replace with your CSV upload logic
+            window.location.href = "csvchart.html";
+        }
+
+        // Function to navigate to the Metrics page
+        function navigateToMetricsPage() {
+            window.location.href = "/metrics"; 
+        }
+    </script>
+</body>
+</html>

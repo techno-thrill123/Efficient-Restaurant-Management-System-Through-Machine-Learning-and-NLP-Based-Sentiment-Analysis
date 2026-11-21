@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSV Prediction Chart</title>
+    <!-- Include Chart.js library -->
+    <link rel="stylesheet" type="text/css" href="{{ url_for('static', filename='css/styles.css') }}">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        var predictionData = JSON.parse('{{ csv_prediction | tojson | safe }}');
+    </script>
+    <style>
+        body {
+            background-color: #f7c1c1; /* Change the color code as needed */
+        }
+        h1{
+            color:rgb(17, 17, 17)
+        }
+    </style>
+    
+</head>
+<body>
+    <h1>CSV Predictions</h1>
+
+   
+
+    <!-- Display the prediction data -->
+    <div id="predictionData">
+        {% if csv_prediction %}
+            <h2>Prediction Results</h2>
+            {% for key, value in csv_prediction.items() %}
+                <p>{{ key }}: {{ value }}</p>
+            {% endfor %}
+
+            <!-- Placeholder for the bar chart -->
+            <div id="chartContainer" style="width: 80%; margin: 40px auto;">
+                <canvas id="barChart"></canvas>
+            </div>
+
+            <script>
+                // Get the prediction data from Flask passed as a variable
+              
+                
+                // Extract labels and values for the chart
+                var labels = Object.keys(predictionData);
+                var values = Object.values(predictionData);
+
+                var ctx = document.getElementById('barChart').getContext('2d');
+                var barChart = new Chart(ctx, {
+                    type: 'bar',
+                    data: {
+                        labels: labels,
+                        datasets: [{
+                            label: 'Prediction Value',
+                            data: values,
+                            backgroundColor: 'rgba(54, 162, 235, 0.2)', // Blue color
+                            borderColor: 'rgba(54, 162, 235, 1)', // Blue color
+                            borderWidth: 1
+                        }]
+                    },
+                    options: {
+                        scales: {
+                            y: {
+                                beginAtZero: true
+                            }
+                        }
+                    }
+                });
+            </script>
+        {% endif %}
+    </div>
+</body>
+</html>

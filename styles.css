@@ -1,0 +1,94 @@
+
+
+body, html {
+    height: 100%;
+    margin: 0;
+}
+.background {
+    background-image: url('/static/images/background.jpeg'); /* Adjust the path as needed */
+    background-size: cover;
+    background-position: center;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+h1 {
+  text-align: center;
+  color: #fff;
+}
+h3 {
+  position: absolute;
+  left: 100px;
+}
+
+p {
+  margin-bottom: 10px;
+}
+
+.form textarea {
+  width: 80%;
+  margin-top: 30px;
+  font-size: 18px;
+  padding: 10px;
+  color: #000; /* Removed single quotes */
+  border: 3px solid #fff;
+  border-radius: 20px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* Add shadow */
+  transition: box-shadow 0.3s ease; /* Add transition for smooth effect */
+}
+.custom-textarea {
+  width: 80%;
+  height: 200px;
+  
+}
+
+textarea:hover {
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2); /* Add elevation effect on hover */
+}
+
+
+button {
+  padding: 12px 30px;
+  background-color: #4CAF50;
+  font-size: large;
+  color: white;
+  border: none;
+  border-radius: 20px;
+  cursor: pointer;
+  margin: 10px;
+  margin-top: 40px;
+  margin-left: 70px;
+}
+
+.buttonrow {
+    flex-direction: row;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.button:hover {
+  background-color: #3e8e41;
+}
+
+
+
+
+.card-body {
+  background-color: black;
+  color: white;
+  font-weight: bolder;
+}
+
+.card:hover {
+  background-color: rgba(0,0,0,0,0.8);
+  box-shadow: 0 8px 16px 4px rgba(255, 255, 255, 0.8);
+}
+
+
+.card-header {
+  color: White;
+}

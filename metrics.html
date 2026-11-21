@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Metrics</title>
+    <style>
+        /* Define animation for table rows */
+        @keyframes fadeInRows {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        /* Apply animation to table rows */
+        table tr {
+            animation: fadeInRows 0.5s ease-in-out forwards;
+        }
+
+        /* Style table */
+        table {
+            width: 80%;
+            margin: 20px auto;
+            border-collapse: collapse;
+            background-color: #f2f2f2;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+
+        th, td {
+            padding: 12px;
+            text-align: center;
+        }
+
+        th {
+            background-color: #3f51b5;
+            color: white;
+        }
+
+        tr:nth-child(even) {
+            background-color: #e0e0e0;
+        }
+    </style>
+</head>
+<body>
+    <h1 style="text-align: center;">Classification Report</h1>
+    <table>
+        <thead>
+            <tr>
+                <th>Class</th>
+                <th>Precision</th>
+                <th>Recall</th>
+                <th>F1-Score</th>
+                <th>Support</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>0</td>
+                <td>0.99</td>
+                <td>0.99</td>
+                <td>0.99</td>
+                <td>621</td>
+            </tr>
+            <tr>
+                <td>1</td>
+                <td>1.00</td>
+                <td>0.96</td>
+                <td>0.98</td>
+                <td>929</td>
+            </tr>
+            <tr>
+                <td>2</td>
+                <td>0.96</td>
+                <td>1.00</td>
+                <td>0.98</td>
+                <td>939</td>
+            </tr>
+        </tbody>
+    </table>
+    <!-- Classification Report Explanation -->
+    <div style="width: 80%; margin: 20px auto; text-align: left;">
+        <h2>Classification Report Explanation</h2>
+        <ol>
+            <li><strong>Precision:</strong> Precision is the ratio of correctly predicted positive observations to the total predicted positives. It measures the accuracy of positive predictions.</li>
+            <li><strong>Recall:</strong> Recall is the ratio of correctly predicted positive observations to all observations in the actual class. It measures the ability of the model to identify all positive instances.</li>
+            <li><strong>F1-Score:</strong> F1-Score is the weighted average of Precision and Recall. It provides a balance between Precision and Recall.</li>
+            <li><strong>Support:</strong> Support is the number of actual occurrences of the class in the dataset.</li>
+            <li><strong>Accuracy:</strong> Accuracy is the ratio of correctly predicted observations to the total observations in the dataset. It measures the overall correctness of the model.</li>
+        </ol>
+        <p>In your model, for each class (Negative, Neutral, Positive):</p>
+        <ul>
+            <li>Class Negative has a precision of 0.82, recall of 0.72, and F1-Score of 0.77.</li>
+            <li>Class Neutral has a precision of 0.65, recall of 0.64, and F1-Score of 0.64.</li>
+            <li>Class Positive has a precision of 0.72, recall of 0.79, and F1-Score of 0.75.</li>
+        </ul>
+        <p>The overall accuracy of the model is 0.98.</p>
+    </div>
+</body>
+</html>

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Link to Animate.css CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+
+    <!-- Link to your CSS file -->
+    <link rel="stylesheet" type="text/css" href="{{ url_for('static', filename='css/styles.css') }}">
+
+    <title>Restaurant Review Analysis</title>
+    
+    <style>
+        /* Custom styling can be added here */
+        /* Define color change animation */
+        @keyframes colorChange {
+            0% { color: rgb(185, 7, 185); }
+            50% { color: blue; }
+            100% { color: green; }
+        }
+    </style>
+</head>
+<body>
+    <div class="background">
+         <!-- Animate.css class added to animate the heading -->
+         <h1 class="animate__animated animate__fadeInLeft">Sentiment Analysis <span style="color: rgb(185, 7, 185);">Restaurant review</span> </h1>
+         <iframe src="https://i.pinimg.com/originals/1e/d0/b6/1ed0b6e12dd37008400239cab5244ca8.gif" width="250" height="320" frameBorder="0" class="giphy-embed"></iframe>
+         <div class="buttonrow" style="margin-top: 20px;">
+            <!-- Animate.css class added to animate the heading -->
+            <h1 class="animate__animated animate__fadeInRight">Positive Review And Type of Sentiment is :</h1>
+            <!-- Animate.css class added to animate the category, colorChange animation class added -->
+            <h1 class="animate__animated animate__fadeInRight animate__animated" style="animation: colorChange 2s infinite; color: rgb(185, 7, 185);">{{ category_ }}</h1>
+         </div>
+    <br>
+    <div class="buttonrow">
+        <button style="background-color:rgb(185, 7, 185); padding: 12px 50px; margin-left: -20px;" onclick="window.location.href='/'">Another Review</button>
+    </div>
+   </div>
+
+    <script>
+        function predict() {
+            // Replace with your prediction logic
+            window.location.href = 'index.html';
+        }
+    </script>
+</body>
+</html>
